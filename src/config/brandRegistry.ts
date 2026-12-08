@@ -130,7 +130,7 @@ export const BrandRegistry = {
       },
       darkVariant: "maharaja-gold",
       lightVariant: "maharaja-gold-light",
-      previewImage: "/gemstone-assets/logo.jpg",
+      previewImage: "/gemstone-assets/leo-family-logo.webp",
       featured: true
     };
   },

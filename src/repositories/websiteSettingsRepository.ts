@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabaseClient';
 let CURRENT_SETTINGS: WebsiteSettings = {
   id: 'global',
   websiteName: 'LEO Family - Numerology & Astrology Academy',
-  logoUrl: '/gemstone-assets/logo.jpg',
+  logoUrl: '/gemstone-assets/leo-family-logo.webp',
   faviconUrl: '/favicon.ico',
   primaryPhone: '+91 9953713176',
   secondaryPhone: '+91 9876543210',

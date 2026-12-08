@@ -40,9 +40,9 @@ export const Assets = {
     }
   },
   logo: {
-    light: "/gemstone-assets/logo.jpg",
-    dark: "/gemstone-assets/logo.jpg",
-    gold: "/gemstone-assets/logo.jpg"
+    light: "/gemstone-assets/leo-family-logo.webp",
+    dark: "/gemstone-assets/leo-family-logo.webp",
+    gold: "/gemstone-assets/leo-family-logo.webp"
   },
   background: {
     starry: "/gemstone-assets/background.png"

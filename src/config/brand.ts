@@ -23,10 +23,10 @@ export const BRAND_INFO: Brand = {
 
 export const BRAND_ASSETS: BrandAssets = {
   logos: {
-    light: "/gemstone-assets/logo.jpg",
-    dark: "/gemstone-assets/logo.jpg",
-    symbol: "/gemstone-assets/logo.jpg",
-    footer: "/gemstone-assets/logo.jpg"
+    light: "/gemstone-assets/leo-family-logo.webp",
+    dark: "/gemstone-assets/leo-family-logo.webp",
+    symbol: "/gemstone-assets/leo-family-logo.webp",
+    footer: "/gemstone-assets/leo-family-logo.webp"
   },
   favicons: {
     ico: "/favicon.ico",
@@ -49,7 +49,7 @@ export const BRAND_ASSETS: BrandAssets = {
   heroImages: {
     background: "/gemstone-assets/background.png",
     overlay: "linear-gradient(to bottom, rgba(28, 15, 2, 0.3), rgba(28, 15, 2, 0.95))",
-    foreground: "/gemstone-assets/logo.jpg"
+    foreground: "/gemstone-assets/leo-family-logo.webp"
   },
   founderPhotos: {
     portrait: Assets.founder.image,
@@ -62,7 +62,7 @@ export const BRAND_ASSETS: BrandAssets = {
     glow: "/gemstone-assets/background.png"
   },
   ogImages: {
-    default: "/gemstone-assets/logo.jpg",
+    default: "/gemstone-assets/leo-family-logo.webp",
     course: "/gemstone-assets/background.png",
     service: "/gemstone-assets/background.png"
   },

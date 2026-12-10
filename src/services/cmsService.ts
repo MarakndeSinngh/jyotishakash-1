@@ -89,14 +89,6 @@ const MOCK_SECTIONS: Section[] = [
     isActive: true
   },
   {
-    pageId: 'home',
-    type: 'testimonials',
-    title: 'What Our Elite Clients Say',
-    subtitle: 'Real transformations from people who achieved total life alignment through Leo Family.',
-    order: 3,
-    isActive: true
-  },
-  {
     pageId: 'about',
     type: 'about',
     title: 'Raajeev Singh Chauhann',

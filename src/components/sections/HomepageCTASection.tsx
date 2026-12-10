@@ -1,13 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, HelpCircle, ArrowRight, MessageSquare, Compass } from 'lucide-react';
+import { HelpCircle, MessageSquare, Compass } from 'lucide-react';
 import { WHATSAPP_LINK } from '../../constants/contacts';
 
-export default function HomepageCTASection() {
-  const scrollToComparison = () => {
-    const el = document.getElementById('comparison');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+interface HomepageCTASectionProps {
+  navigate?: (path: string) => void;
+}
+
+export default function HomepageCTASection({ navigate }: HomepageCTASectionProps) {
+  const openAcademy = () => {
+    if (navigate) {
+      navigate('/academy');
+    } else {
+      window.location.assign('/academy');
     }
   };
 
@@ -43,17 +48,17 @@ export default function HomepageCTASection() {
             </h2>
 
             <p className="text-text-secondary text-base sm:text-lg font-light leading-relaxed font-sans">
-              Compare our LEO Family faculty programs side-by-side or speak directly with our guidance counselors to find the ideal learning path for your goals.
+              Explore our dedicated academy and mentor page, or speak directly with our guidance counselors to find the ideal learning path for your goals.
             </p>
 
             <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-4 pt-4">
               {/* Compare Academies Button */}
               <button
-                onClick={scrollToComparison}
+                onClick={openAcademy}
                 className="px-8 py-5 bg-card hover:bg-surface border border-primary/40 hover:border-primary text-text-primary font-bold uppercase tracking-[0.15em] text-xs sm:text-sm rounded-xl transition-all duration-300 hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Compass className="w-4 h-4 text-primary" />
-                <span>Compare Programs</span>
+                <span>Explore Academies & Mentors</span>
               </button>
 
               {/* Book Consultation Button */}

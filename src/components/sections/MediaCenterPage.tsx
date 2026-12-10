@@ -10,6 +10,10 @@ import {
 import { useMedia } from '../../media/MediaProvider';
 import { useLatestVideos, useShorts, useContinueWatchingList } from '../../media/MediaHooks';
 import { YoutubeThumbnail } from '../common/YoutubeThumbnail';
+import { cmsService } from '../../services/cmsService';
+import { Section, Testimonial } from '../../types/cms';
+import UpcomingWebinarsSection from './UpcomingWebinarsSection';
+import TestimonialsSection from './TestimonialsSection';
 
 const MEDIA_CATEGORIES = [
   "All",
@@ -21,6 +25,16 @@ const MEDIA_CATEGORIES = [
   "Free Webinars & Guidance",
   "Student Success Stories"
 ];
+
+
+const MEDIA_TESTIMONIALS_SECTION: Section = {
+  pageId: 'media',
+  type: 'testimonials',
+  title: 'Real People. Real Learning. Real Transformation',
+  subtitle: 'Explore student journeys, learning experiences and verified feedback from the LEO Family community.',
+  order: 1,
+  isActive: true
+};
 
 export default function MediaCenterPage() {
   const { 
@@ -40,6 +54,19 @@ export default function MediaCenterPage() {
     return params.get('filter') || 'All';
   });
   const [showShareToast, setShowShareToast] = useState(false);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+
+  useEffect(() => {
+    let isCancelled = false;
+    cmsService.getTestimonials()
+      .then((data) => {
+        if (!isCancelled) setTestimonials(data);
+      })
+      .catch((error) => console.error('Failed to load published testimonials:', error));
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -154,6 +181,8 @@ export default function MediaCenterPage() {
               Watch inspiring teachings, student success stories, webinars, practical demonstrations, spiritual guidance, and transformational journeys—all in one place.
             </p>
           </div>
+
+          <UpcomingWebinarsSection />
 
           {/* ==================================================
               CINEMATIC HERO VIDEO SLOT (MasterClass style)
@@ -511,6 +540,10 @@ export default function MediaCenterPage() {
               ))}
             </div>
           </div>
+          <TestimonialsSection
+            section={MEDIA_TESTIMONIALS_SECTION}
+            testimonials={testimonials}
+          />
 
         </div>
 

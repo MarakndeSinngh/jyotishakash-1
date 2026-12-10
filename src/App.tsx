@@ -17,17 +17,9 @@ import ThemeSelector from './components/ThemeSelector';
 
 // Homepage Primary Sections
 import HeroSection from './components/sections/HeroSection';
-import TrustCredibilitySection from './components/sections/TrustCredibilitySection';
 import SuccessMetricsSection from './components/sections/SuccessMetricsSection';
-import MeetOurMentorsSection from './components/sections/MeetOurMentorsSection';
-import FeaturedCoursesHomepage from './components/sections/FeaturedCoursesHomepage';
-import DivineBusinessWebinarPromoCard from './components/sections/DivineBusinessWebinarPromoCard';
-import AcademyComparisonMatrix from './components/sections/AcademyComparisonMatrix';
-import HomepageMediaAndWebinarSection from './components/sections/HomepageMediaAndWebinarSection';
-import DynamicTestimonialsHomepage from './components/sections/DynamicTestimonialsHomepage';
 import HomepageCTASection from './components/sections/HomepageCTASection';
 import ServicesSection from './components/sections/ServicesSection';
-import TestimonialsSection from './components/sections/TestimonialsSection';
 
 // Lazy-loaded Route Pages & Non-Homepage Sections (Split into on-demand chunks)
 const AdminPortal = React.lazy(() => import('./components/admin/AdminPortal'));
@@ -42,6 +34,8 @@ const DivineBusinessBrandWebinarPage = React.lazy(() => import('./components/sec
 const AboutSection = React.lazy(() => import('./components/sections/AboutSection'));
 const NumerologyCalculator = React.lazy(() => import('./components/sections/NumerologyCalculator'));
 const AcademySection = React.lazy(() => import('./components/sections/AcademySection'));
+const AcademyComparisonMatrix = React.lazy(() => import('./components/sections/AcademyComparisonMatrix'));
+const TestimonialsSection = React.lazy(() => import('./components/sections/TestimonialsSection'));
 const AISpiritualSection = React.lazy(() => import('./components/sections/AISpiritualSection'));
 const EcosystemSection = React.lazy(() => import('./components/sections/EcosystemSection'));
 const ContactSection = React.lazy(() => import('./components/sections/ContactSection'));
@@ -320,16 +314,8 @@ function AppContent() {
               case 'hero':
                 return (
                   <React.Fragment key={section.id || index}>
-                          <HeroSection section={section} navigate={navigate} />
-                          <DivineBusinessWebinarPromoCard variant="home" navigate={navigate} />
-                          <TrustCredibilitySection />
-                          <SuccessMetricsSection />
-                          <MeetOurMentorsSection />
-                          <FeaturedCoursesHomepage navigate={navigate} />
-                          <AcademyComparisonMatrix />
-                          <HomepageMediaAndWebinarSection />
-                          <DynamicTestimonialsHomepage testimonials={testimonials} />
-                          <HomepageCTASection />
+                    <HeroSection section={section} navigate={navigate} />
+                    <SuccessMetricsSection />
                   </React.Fragment>
                 );
               case 'services':
@@ -343,7 +329,12 @@ function AppContent() {
               case 'numerology':
                 return <NumerologyCalculator key={section.id || index} />;
               case 'academy':
-                return <AcademySection key={section.id || index} />;
+                return (
+                  <React.Fragment key={section.id || index}>
+                    <AcademySection />
+                    <AcademyComparisonMatrix />
+                  </React.Fragment>
+                );
               case 'ai':
                 return <AISpiritualSection key={section.id || index} />;
               case 'ecosystem':
@@ -356,6 +347,7 @@ function AppContent() {
                 return null;
             }
           })}
+          {normalizedPath === '/' && <HomepageCTASection navigate={navigate} />}
         </div>
       </Suspense>
     );

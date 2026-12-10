@@ -19,6 +19,7 @@ import ThemeSelector from './components/ThemeSelector';
 import HeroSection from './components/sections/HeroSection';
 import SuccessMetricsSection from './components/sections/SuccessMetricsSection';
 const HomepageFeaturedPrograms = React.lazy(() => import('./components/sections/HomepageFeaturedPrograms'));
+const HomeHeroSlider = React.lazy(() => import('./components/sections/HomeHeroSlider'));
 import HomepageCTASection from './components/sections/HomepageCTASection';
 import ServicesSection from './components/sections/ServicesSection';
 
@@ -320,13 +321,16 @@ function AppContent() {
           {sections.map((section, index) => {
             switch (section.type) {
               case 'hero':
-                return (
-                  <React.Fragment key={section.id || index}>
-                    <HeroSection section={section} navigate={navigate} />
-                    <SuccessMetricsSection />
-                    <HomepageFeaturedPrograms navigate={navigate} />
-                  </React.Fragment>
-                );
+                if (normalizedPath === '/') {
+                  return (
+                    <React.Fragment key={section.id || index}>
+                      <HomeHeroSlider navigate={navigate} />
+                      <SuccessMetricsSection />
+                      <HomepageFeaturedPrograms navigate={navigate} />
+                    </React.Fragment>
+                  );
+                }
+                return <HeroSection key={section.id || index} section={section} navigate={navigate} />;
               case 'services':
                 return <ServicesSection key={section.id || index} section={section} services={services} />;
               case 'testimonials':

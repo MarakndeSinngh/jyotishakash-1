@@ -19,10 +19,7 @@ import {
   Clock, 
   ShieldCheck, 
   MessageSquare,
-  HelpCircle,
-  Cpu,
-  ArrowUpRight,
-  ChevronRight
+  ArrowUpRight
 } from 'lucide-react';
 
 interface ServicesSectionProps {
@@ -627,107 +624,7 @@ export default function ServicesSection({ section, services }: ServicesSectionPr
         </div>
 
 
-        {/* ==================================================
-            STEP 6 — STILL NOT SURE?
-            ================================================== */}
-        <div className="mb-24 sm:mb-28">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative bg-gradient-to-b from-card to-background border border-border/10 rounded-[2.5rem] p-8 sm:p-12 text-center max-w-4xl mx-auto overflow-hidden shadow-2xl"
-          >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,var(--primary-glow,rgba(212,175,55,0.03))_0%,transparent_70%)] pointer-events-none" />
 
-            <div className="relative z-10 space-y-6">
-              <div className="w-12 h-12 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mx-auto">
-                <HelpCircle className="w-6 h-6 animate-pulse" />
-              </div>
-
-              <h3 className="text-2xl sm:text-3xl font-extrabold font-cinzel text-text-primary leading-tight">
-                Not Sure Which Consultation Is Right for You?
-              </h3>
-
-              <p className="text-text-secondary text-sm sm:text-base font-light leading-relaxed max-w-2xl mx-auto">
-                Let us help you identify the most suitable consultation based on your current life goals, personal questions, and cosmic charts.
-              </p>
-
-              <div className="flex flex-col sm:flex-row justify-center gap-4 pt-2">
-                <a
-                  href={WHATSAPP_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-6 py-4 bg-primary text-background font-extrabold uppercase tracking-wider text-xs rounded-xl shadow-lg hover:opacity-90 transition-all hover:-translate-y-0.5 text-center cursor-pointer"
-                >
-                  Talk to an Expert
-                </a>
-
-                <button
-                  onClick={() => {
-                    const el = document.getElementById('founder-biography');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="px-6 py-4 bg-background border border-border/10 text-text-secondary hover:text-text-primary font-bold uppercase tracking-wider text-xs rounded-xl transition-all hover:-translate-y-0.5 cursor-pointer"
-                >
-                  Explore All Services
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
-
-        {/* ==================================================
-            STEP 7 — AI COMING SOON
-            ================================================== */}
-        <div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="relative bg-gradient-to-r from-card via-background to-card border border-primary/30 rounded-[3rem] p-8 sm:p-12 lg:p-16 overflow-hidden max-w-4xl mx-auto shadow-2xl"
-          >
-            {/* Cyberpunk glowing background rings */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-primary/5 blur-[80px] rounded-full pointer-events-none" />
-            <div className="absolute -right-12 -top-12 w-24 h-24 bg-secondary/5 blur-[50px] rounded-full pointer-events-none" />
-
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-left">
-              
-              <div className="lg:col-span-8 space-y-5">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="bg-primary/10 border border-primary/30 px-3 py-1 rounded-full text-[9px] uppercase tracking-[0.2em] font-bold text-primary">
-                    Coming Soon
-                  </span>
-                  <span className="bg-secondary/10 border border-secondary/30 px-3 py-1 rounded-full text-[9px] uppercase tracking-[0.2em] font-bold text-secondary flex items-center gap-1">
-                    <Cpu className="w-3 h-3" />
-                    <span>AI Powered</span>
-                  </span>
-                </div>
-
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-cinzel text-text-primary leading-tight">
-                  AI Spiritual Assistant
-                </h3>
-
-                <p className="text-text-secondary text-xs sm:text-sm leading-relaxed font-light">
-                  Soon you'll be able to receive instant, preliminary guidance and astrological calculation reports through our AI-powered spiritual assistant before booking a personalized consultation with Raajeev Singh Chauhann.
-                </p>
-              </div>
-
-              <div className="lg:col-span-4 flex justify-center lg:justify-end">
-                <a
-                  href={WHATSAPP_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 bg-primary text-background font-extrabold uppercase tracking-wider text-xs rounded-xl shadow-lg hover:opacity-90 transition-all hover:-translate-y-0.5 cursor-pointer"
-                >
-                  <span>Join Waitlist</span>
-                  <ChevronRight className="w-4 h-4 text-background" />
-                </a>
-              </div>
-
-            </div>
-          </motion.div>
-        </div>
 
 
       </div>

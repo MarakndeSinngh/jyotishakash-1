@@ -71,7 +71,6 @@ const Navbar = ({ navigate, currentPath }: NavbarProps) => {
     if (defaultLabel === 'Ecosystem') return t('nav.ecosystem', 'Ecosystem');
     if (path === '/numerology') return t('nav.numerology', defaultLabel) || defaultLabel;
     if (path === '/gemstones') return t('nav.gemstones', defaultLabel) || defaultLabel;
-    if (path === '/ai') return t('nav.ai', defaultLabel) || defaultLabel;
     if (path === '/contact') return t('nav.contact', defaultLabel);
     return defaultLabel;
   };

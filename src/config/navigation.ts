@@ -30,7 +30,6 @@ export const NAVIGATION_REGISTRY: Navigation = {
         { label: "Gallery", path: "/media", description: "Photos & event highlights" }
       ]
     },
-    { label: "Spiritual AI", path: "/ai" },
     { label: "Contact", path: "/contact" }
   ],
   mobile: [
@@ -62,7 +61,6 @@ export const NAVIGATION_REGISTRY: Navigation = {
         { label: "Gallery", path: "/media" }
       ]
     },
-    { label: "Spiritual AI", path: "/ai" },
     { label: "Contact", path: "/contact" }
   ],
   footer: [
@@ -73,7 +71,6 @@ export const NAVIGATION_REGISTRY: Navigation = {
     { label: "Academy", path: "/academy" },
     { label: "Media Center", path: "/media" },
     { label: "Spiritual Shorts", path: "/shorts" },
-    { label: "Spiritual AI", path: "/ai" },
     { label: "Ecosystem", path: "/ecosystem" },
     { label: "Contact Us", path: "/contact" }
   ],

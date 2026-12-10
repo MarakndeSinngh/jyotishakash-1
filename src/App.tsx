@@ -37,7 +37,6 @@ const NumerologyCalculator = React.lazy(() => import('./components/sections/Nume
 const AcademySection = React.lazy(() => import('./components/sections/AcademySection'));
 const AcademyComparisonMatrix = React.lazy(() => import('./components/sections/AcademyComparisonMatrix'));
 const TestimonialsSection = React.lazy(() => import('./components/sections/TestimonialsSection'));
-const AISpiritualSection = React.lazy(() => import('./components/sections/AISpiritualSection'));
 const EcosystemSection = React.lazy(() => import('./components/sections/EcosystemSection'));
 const ContactSection = React.lazy(() => import('./components/sections/ContactSection'));
 const CustomSection = React.lazy(() => import('./components/sections/CustomSection'));
@@ -49,6 +48,7 @@ const StickyFloatingCTA = React.lazy(() => import('./components/StickyFloatingCT
 
 const STANDALONE_NON_CMS_ROUTES = new Set([
   '/courses/advanced-numerology-bundle',
+  '/ai',
   '/programs',
   '/blogs',
   '/media',
@@ -114,6 +114,13 @@ function AppContent() {
   useEffect(() => {
     if (normalizedPath === '/courses/advanced-numerology-bundle') {
       navigate('/programs');
+    }
+  }, [normalizedPath, navigate]);
+
+  // The Spiritual AI page has been retired; send old bookmarks and external links to Home.
+  useEffect(() => {
+    if (normalizedPath === '/ai') {
+      navigate('/');
     }
   }, [normalizedPath, navigate]);
 
@@ -337,8 +344,6 @@ function AppContent() {
                     <AcademyComparisonMatrix />
                   </React.Fragment>
                 );
-              case 'ai':
-                return <AISpiritualSection key={section.id || index} />;
               case 'ecosystem':
                 return <EcosystemSection key={section.id || index} />;
               case 'contact':

@@ -26,7 +26,6 @@ export const ROUTE_TITLE_MAP: Record<string, string> = {
   '/about': "About LEO Family | Our Mission, Vision & Founder",
   '/media': "LEO Family Media Library",
   '/shorts': "LEO Family Media Library",
-  '/ai': "LEO Family Spiritual AI",
   '/contact': "Contact LEO Family",
   '/programs': "Programs | LEO Family",
   '/gemstones': "Gemstones | LEO Family",

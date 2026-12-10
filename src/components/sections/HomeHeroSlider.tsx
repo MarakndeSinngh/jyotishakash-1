@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
+  Facebook,
   Globe2,
   Play,
   Sparkles,
@@ -21,7 +22,8 @@ interface HomeHeroSliderProps {
 }
 
 const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@leofamilyoccultgyan';
-const SLIDE_COUNT = 3;
+const FACEBOOK_PAGE_URL = 'https://www.facebook.com/leofamilyoccultgyan';
+const SLIDE_COUNT = 4;
 
 const slideMotion = {
   initial: { opacity: 0, x: 28 },
@@ -284,13 +286,100 @@ export default function HomeHeroSlider({ navigate }: HomeHeroSliderProps) {
                   </div>
                 </motion.div>
               )}
+              {activeSlide === 3 && (
+                <motion.div
+                  key="facebook"
+                  variants={slideMotion}
+                  initial="initial"
+                  animate="animate"
+                  exit="exit"
+                  transition={{ duration: 0.45, ease: 'easeInOut' }}
+                  className="absolute inset-0 overflow-hidden bg-gradient-to-br from-[#fff2a7] via-[#ffc629] to-[#ed9900]"
+                >
+                  <div className="pointer-events-none absolute inset-0 opacity-40" style={{ background: 'radial-gradient(circle at 50% 35%, rgba(255,255,255,.95), transparent 48%)' }} />
+                  <div className="relative flex h-full flex-col gap-2 p-3 sm:gap-3 sm:p-4 lg:p-5">
+                    <div className="grid min-h-0 flex-1 grid-cols-2 gap-2 sm:gap-3 md:grid-cols-[1fr_0.78fr_1fr]">
+                      <div className="order-2 flex min-h-0 flex-col gap-1.5 md:order-1">
+                        <h3 className="rounded-full border border-[#f7d77a] bg-[#76130b] px-2 py-1.5 text-center font-cinzel text-[10px] font-extrabold tracking-wide text-[#fff0ad] shadow sm:py-2 sm:text-sm">
+                          हमारी सेवाएँ
+                        </h3>
+                        {[
+                          ['3 · 6 · 9', 'Bollywood Numerology', 'Name · DOB · Career · Business · Success'],
+                          ['☼', 'Astrology Consultation', 'Kundli · Dasha · Remedies · Life Guidance'],
+                          ['✥', 'Vastu Consultancy', 'Home · Office · Factory · Energy Alignment'],
+                          ['ॐ', 'Meditation & Rajyog', 'Mind · Health · Emotional Balance · Inner Peace']
+                        ].map(([symbol, title, detail]) => (
+                          <div key={title} className="flex min-h-0 flex-1 items-center gap-2 rounded-lg border border-[#e8bb53] bg-gradient-to-r from-[#fffdf0] to-[#ffe5a0] px-2 py-1.5 shadow-sm sm:gap-3 sm:rounded-xl sm:px-3">
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#d69c28] bg-[#7d170e] text-[9px] font-black text-[#ffe9a1] sm:h-9 sm:w-9 sm:text-xs">{symbol}</span>
+                            <span className="min-w-0">
+                              <span className="block text-[9px] font-extrabold leading-tight text-[#68140d] sm:text-xs lg:text-sm">{title}</span>
+                              <span className="mt-0.5 hidden text-[8px] leading-tight text-[#3b2514] sm:block sm:text-[9px] lg:text-[10px]">{detail}</span>
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="col-span-2 order-1 flex min-h-0 flex-col items-center justify-center gap-1.5 rounded-xl border border-[#f1cf70] bg-[#fff8dd]/55 px-3 py-2 text-center shadow-inner md:col-span-1 md:order-2">
+                        <div className="flex h-20 w-20 items-center justify-center rounded-full border-[3px] border-[#be8620] bg-gradient-to-br from-[#fff8d4] to-[#f4c34b] p-1 shadow-[0_0_24px_rgba(150,67,5,.28)] sm:h-28 sm:w-28 lg:h-36 lg:w-36">
+                          <img src="/gemstone-assets/leo-family-logo.webp" alt="LEO Family Occult Gyan golden sun logo" className="h-full w-full rounded-full object-contain" />
+                        </div>
+                        <h2 className="font-cinzel text-sm font-black tracking-wide text-[#68120b] sm:text-xl lg:text-2xl">LEO FAMILY</h2>
+                        <p className="font-cinzel text-[10px] font-extrabold tracking-[0.12em] text-[#81190d] sm:text-xs lg:text-sm">OCCULT GYAN</p>
+                        <span className="rounded-full border border-[#c78f27] bg-[#fff8df] px-3 py-1 text-[8px] font-extrabold uppercase tracking-[0.14em] text-[#7e5117] sm:text-[9px]">One Platform · One Mission</span>
+                      </div>
+
+                      <div className="order-3 flex min-h-0 flex-col gap-1.5">
+                        <h3 className="rounded-full border border-[#f7d77a] bg-[#76130b] px-2 py-1.5 text-center font-cinzel text-[10px] font-extrabold tracking-wide text-[#fff0ad] shadow sm:py-2 sm:text-sm">
+                          हमारी विशेषज्ञता
+                        </h3>
+                        {[
+                          ['▣', 'Film & Creative Consultancy', 'Acting · Direction · Production · Career Guidance'],
+                          ['↗', 'Life & Business Coaching', 'Goal · Growth · Leadership · Success'],
+                          ['♥', 'Health & Energy Healing', 'Chakra Balancing · Stress Relief · Wellness'],
+                          ['✧', 'Personal Transformation', 'Self Discovery · Relationship Harmony · Life Purpose']
+                        ].map(([symbol, title, detail]) => (
+                          <div key={title} className="flex min-h-0 flex-1 items-center gap-2 rounded-lg border border-[#e8bb53] bg-gradient-to-r from-[#fffdf0] to-[#ffe5a0] px-2 py-1.5 shadow-sm sm:gap-3 sm:rounded-xl sm:px-3">
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#d69c28] bg-[#7d170e] text-[12px] font-black text-[#ffe9a1] sm:h-9 sm:w-9">{symbol}</span>
+                            <span className="min-w-0">
+                              <span className="block text-[9px] font-extrabold leading-tight text-[#68140d] sm:text-xs lg:text-sm">{title}</span>
+                              <span className="mt-0.5 hidden text-[8px] leading-tight text-[#3b2514] sm:block sm:text-[9px] lg:text-[10px]">{detail}</span>
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-[#ffdf83] bg-gradient-to-r from-[#79120c] via-[#a31b10] to-[#79120c] px-3 py-2 text-center text-[#fff1b1] shadow-md sm:py-2.5">
+                      <p className="font-cinzel text-sm font-extrabold italic sm:text-lg lg:text-2xl">India’s First & Most Trustable Brand</p>
+                      <p className="mt-0.5 text-[8px] font-semibold tracking-wide sm:text-[10px] lg:text-xs">Numerology · Astrology · Vastu · Occult & Spiritual Sciences</p>
+                    </div>
+
+                    <div className="grid grid-cols-3 divide-x divide-[#b87919] overflow-hidden rounded-lg border border-[#e5b449] bg-gradient-to-r from-[#fff8db] via-[#ffe29a] to-[#fff8db] text-center shadow-sm">
+                      <div className="px-1.5 py-1.5 sm:px-3 sm:py-2">
+                        <p className="text-[8px] font-extrabold text-[#70140d] sm:text-[10px] lg:text-xs">100% Practical Knowledge</p>
+                        <p className="hidden text-[8px] text-[#54351b] sm:block sm:text-[9px]">सीखें और जीवन में लागू करें</p>
+                      </div>
+                      <div className="px-1.5 py-1.5 sm:px-3 sm:py-2">
+                        <p className="text-[8px] font-extrabold text-[#70140d] sm:text-[10px] lg:text-xs">95%+ Accuracy*</p>
+                        <p className="hidden text-[8px] text-[#54351b] sm:block sm:text-[9px]">Consultancy claim</p>
+                      </div>
+                      <div className="px-1.5 py-1.5 sm:px-3 sm:py-2">
+                        <p className="text-[8px] font-extrabold text-[#70140d] sm:text-[10px] lg:text-xs">Learn · Consult · Transform</p>
+                        <p className="hidden text-[8px] text-[#54351b] sm:block sm:text-[9px]">अपने जीवन को बदलें</p>
+                      </div>
+                    </div>
+                    <p className="text-center text-[8px] font-semibold text-[#6f3b0c]">* As stated in the supplied brand artwork.</p>
+                  </div>
+                </motion.div>
+              )}
+
             </AnimatePresence>
           </div>
 
           <div className="flex items-center justify-between gap-3 border-t border-[#eadfcd] bg-[#fffdf8] px-4 py-3 sm:px-6">
             <div className="flex items-center gap-2">
               <span className="font-mono text-[10px] font-bold tracking-widest text-[#8b795f]">
-                0{activeSlide + 1} / 03
+                0{activeSlide + 1} / 04
               </span>
               <div className="hidden h-1 w-20 overflow-hidden rounded-full bg-[#ece3d5] sm:block">
                 <motion.div
@@ -304,8 +393,13 @@ export default function HomeHeroSlider({ navigate }: HomeHeroSliderProps) {
             </div>
 
             <div className="flex items-center gap-2">
+              {activeSlide === 3 && (
+                <a href={FACEBOOK_PAGE_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit LEO Family Facebook Page" className="mr-1 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#1877f2] px-3 text-[10px] font-extrabold uppercase tracking-wide text-white shadow-sm transition hover:bg-[#1264d8] sm:px-4 sm:text-xs">
+                  <Facebook className="h-4 w-4" /><span className="hidden sm:inline">Facebook Page</span>
+                </a>
+              )}
               <div className="mr-1 flex items-center gap-1.5">
-                {[0, 1, 2].map((index) => (
+                {Array.from({ length: SLIDE_COUNT }, (_, index) => index).map((index) => (
                   <button
                     key={index}
                     type="button"

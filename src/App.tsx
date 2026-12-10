@@ -83,7 +83,7 @@ function BrandedRouteLoadingFallback({ label = 'Loading Experience...' }: { labe
       <div className="w-10 h-10 border-4 border-leo-emerald border-t-leo-gold rounded-full animate-spin" />
       <div className="text-center space-y-1">
         <p className="font-cinzel font-bold text-sm uppercase tracking-[0.2em] text-leo-emerald">
-          LEO Family Occult School
+          LEO Family Occult Gyan
         </p>
         <p className="text-xs text-leo-text-secondary font-sans">
           {label}

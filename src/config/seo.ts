@@ -12,9 +12,9 @@ const founderPhone = CONTACTS_REGISTRY.find(c => c.id === 'ct_founder')?.phone |
 const emailAddress = CONTACTS_REGISTRY.find(c => c.id === 'ct_email')?.value || "attractabundance909@gmail.com";
 
 export const DEFAULT_SEO = {
-  title: "LEO Family | India's Premier Spiritual Learning Platform",
+  title: "LEO Family Occult Gyan | India's Premier Spiritual Learning Platform",
   description: "Discover authentic Numerology, Astrology, Vastu, Gemstones, Name Science and AI-powered spiritual guidance from the experts at LEO Family.",
-  siteName: "LEO Family",
+  siteName: "LEO Family Occult Gyan",
   favicon: defaultFavicon,
   image: defaultFavicon,
   canonical: mainUrl,
@@ -22,7 +22,7 @@ export const DEFAULT_SEO = {
 
 // Central Route Title Registry
 export const ROUTE_TITLE_MAP: Record<string, string> = {
-  '/': "LEO Family | India's Premier Spiritual Learning Platform",
+  '/': "LEO Family Occult Gyan | India's Premier Spiritual Learning Platform",
   '/about': "About LEO Family | Our Mission, Vision & Founder",
   '/media': "LEO Family Media Library",
   '/shorts': "LEO Family Media Library",
@@ -34,7 +34,7 @@ export const ROUTE_TITLE_MAP: Record<string, string> = {
   '/services': "Services | LEO Family",
   '/ecosystem': "Ecosystem | LEO Family",
   '/academy': "Programs | LEO Family",
-  '/meditation': "Meditation Classes & Guided Meditation | Leo Family Occult School",
+  '/meditation': "Meditation Classes & Guided Meditation | LEO Family Occult Gyan",
 };
 
 // Known Dedicated Instructor Page Titles
@@ -112,7 +112,7 @@ export function getSeoMetadata(options: SeoMetadataOptions = {}): ResolvedSeoMet
 
   const description = options.customDescription || (
     normalizedPath === '/meditation'
-      ? "Explore guided meditation learning and upcoming meditation batches at Leo Family Occult School with structured practice, awareness and inner growth."
+      ? "Explore guided meditation learning and upcoming meditation batches at LEO Family Occult Gyan with structured practice, awareness and inner growth."
       : normalizedPath === '/gemstones'
         ? "Browse Vedic and popular gemstone varieties at LEO Family. Product-specific photos, prices, material identity, certification, and availability are shown after review."
         : DEFAULT_SEO.description

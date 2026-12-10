@@ -378,7 +378,7 @@ export default function ServicesSection({ section, services }: ServicesSectionPr
             <div className="w-16 h-[1px] bg-primary/30 mx-auto mt-3" />
           </div>
 
-          <div className="max-w-5xl mx-auto">
+          <div className="max-w-7xl mx-auto">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeChallenge}
@@ -386,12 +386,12 @@ export default function ServicesSection({ section, services }: ServicesSectionPr
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.4 }}
-                className="grid grid-cols-1 md:grid-cols-2 gap-8"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8 items-stretch"
               >
                 {recommendedServices[activeChallenge]?.map((serv, sIdx) => (
                   <div 
                     key={sIdx}
-                    className="group bg-card border border-border/10 hover:border-primary/30 rounded-[2rem] overflow-hidden flex flex-col justify-between transition-all duration-500 shadow-2xl"
+                    className="group bg-card border border-border/10 hover:border-primary/30 rounded-[2rem] overflow-hidden flex flex-col justify-between h-full min-w-0 transition-all duration-500 shadow-2xl"
                   >
                     {/* Visual Segment */}
                     <div className="relative aspect-video w-full bg-background overflow-hidden">

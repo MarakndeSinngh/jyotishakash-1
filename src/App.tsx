@@ -18,6 +18,7 @@ import ThemeSelector from './components/ThemeSelector';
 // Homepage Primary Sections
 import HeroSection from './components/sections/HeroSection';
 import SuccessMetricsSection from './components/sections/SuccessMetricsSection';
+const HomepageFeaturedPrograms = React.lazy(() => import('./components/sections/HomepageFeaturedPrograms'));
 import HomepageCTASection from './components/sections/HomepageCTASection';
 import ServicesSection from './components/sections/ServicesSection';
 
@@ -316,6 +317,7 @@ function AppContent() {
                   <React.Fragment key={section.id || index}>
                     <HeroSection section={section} navigate={navigate} />
                     <SuccessMetricsSection />
+                    <HomepageFeaturedPrograms navigate={navigate} />
                   </React.Fragment>
                 );
               case 'services':

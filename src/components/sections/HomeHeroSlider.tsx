@@ -56,7 +56,7 @@ export default function HomeHeroSlider({ navigate }: HomeHeroSliderProps) {
   return (
     <section
       aria-label="LEO Family featured introduction"
-      className="relative overflow-hidden bg-background pt-24 pb-10 sm:pt-28 sm:pb-14"
+      className="relative overflow-hidden bg-background pt-3 pb-10 sm:pt-4 sm:pb-14"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >

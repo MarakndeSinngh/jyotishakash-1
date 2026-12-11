@@ -132,12 +132,12 @@ export default function CompatibilityReportView({
           {/* SIDE-BY-SIDE NAMES & RADIAL PROGRESS CHART */}
           <div className="flex flex-col md:flex-row items-center justify-around gap-8 py-4">
             <div className="text-center md:text-right space-y-2">
-              <span className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider">Partner 1</span>
+              <span className="text-[10px] uppercase font-bold text-zinc-600 tracking-wider">Partner 1</span>
               <h3 className="text-2xl font-serif font-bold text-zinc-800 capitalize tracking-wide">{result.partner1.name}</h3>
               <p className="font-mono text-sm text-zinc-500">{result.partner1.dob}</p>
               <div className="flex items-center gap-2 justify-center md:justify-end text-xs">
                 <span className="text-zinc-500">{t.driver}: <strong className="text-zinc-800">{result.partner1.driver}</strong></span>
-                <span className="text-zinc-300">|</span>
+                <span className="text-zinc-500">|</span>
                 <span className="text-zinc-500">{t.conductor}: <strong className="text-zinc-800">{result.partner1.conductor}</strong></span>
               </div>
             </div>
@@ -170,17 +170,17 @@ export default function CompatibilityReportView({
               </svg>
               <div className="absolute text-center">
                 <span className="text-3xl font-cinzel font-bold text-amber-600 gold-glow-text">{result.score}%</span>
-                <span className="text-[9px] uppercase font-bold text-zinc-400 block tracking-wider">Synergy</span>
+                <span className="text-[9px] uppercase font-bold text-zinc-600 block tracking-wider">Synergy</span>
               </div>
             </div>
 
             <div className="text-center md:text-left space-y-2">
-              <span className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider">Partner 2</span>
+              <span className="text-[10px] uppercase font-bold text-zinc-600 tracking-wider">Partner 2</span>
               <h3 className="text-2xl font-serif font-bold text-zinc-800 capitalize tracking-wide">{result.partner2.name}</h3>
               <p className="font-mono text-sm text-zinc-500">{result.partner2.dob}</p>
               <div className="flex items-center gap-2 justify-center md:justify-start text-xs">
                 <span className="text-zinc-500">{t.driver}: <strong className="text-zinc-800">{result.partner2.driver}</strong></span>
-                <span className="text-zinc-300">|</span>
+                <span className="text-zinc-500">|</span>
                 <span className="text-zinc-500">{t.conductor}: <strong className="text-zinc-800">{result.partner2.conductor}</strong></span>
               </div>
             </div>
@@ -189,7 +189,7 @@ export default function CompatibilityReportView({
           <div className="bg-white/50 p-4 rounded-2xl border border-amber-200/40 inline-flex items-center gap-2 max-w-md mx-auto">
             <Award className="w-5 h-5 text-amber-600 shrink-0" />
             <div className="text-left">
-              <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-wider">{t.verdict}</span>
+              <span className="text-[9px] font-bold text-zinc-600 uppercase tracking-wider">{t.verdict}</span>
               <p className="text-xs font-bold text-amber-700 uppercase tracking-widest">{result.verdict}</p>
             </div>
           </div>
@@ -345,7 +345,7 @@ export default function CompatibilityReportView({
       </div>
 
       {/* DISCLAIMER */}
-      <div className="pt-8 border-t border-zinc-200 text-[10px] text-zinc-400 leading-relaxed italic text-center print-card">
+      <div className="pt-8 border-t border-zinc-200 text-[10px] text-zinc-600 leading-relaxed italic text-center print-card">
         {t.disclaimer}
       </div>
     </div>

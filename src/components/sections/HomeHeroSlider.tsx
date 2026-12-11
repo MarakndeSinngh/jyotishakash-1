@@ -34,6 +34,7 @@ const slideMotion = {
 export default function HomeHeroSlider({ navigate }: HomeHeroSliderProps) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [brightLogoSrc, setBrightLogoSrc] = useState<string | null>(null);
 
   useEffect(() => {
     if (isPaused) return;
@@ -42,6 +43,19 @@ export default function HomeHeroSlider({ navigate }: HomeHeroSliderProps) {
     }, 7000);
     return () => window.clearInterval(timer);
   }, [isPaused]);
+
+  useEffect(() => {
+    if (activeSlide === 0 || brightLogoSrc) return;
+    let cancelled = false;
+    import('../../assets/leoFamilyBrightLogo')
+      .then(({ default: logo }) => {
+        if (!cancelled) setBrightLogoSrc(logo);
+      })
+      .catch((error) => console.error('Unable to load the bright LEO Family logo', error));
+    return () => {
+      cancelled = true;
+    };
+  }, [activeSlide, brightLogoSrc]);
 
   const goTo = (index: number) => {
     setActiveSlide((index + SLIDE_COUNT) % SLIDE_COUNT);
@@ -153,7 +167,7 @@ export default function HomeHeroSlider({ navigate }: HomeHeroSliderProps) {
                     <div className="relative flex h-44 w-44 items-center justify-center rounded-full border border-[#d6b16a] bg-white p-2 shadow-[0_14px_45px_rgba(166,112,29,0.22)] sm:h-56 sm:w-56 lg:h-64 lg:w-64">
                       <div className="absolute inset-2 rounded-full border border-[#ead4a8]" />
                       <img
-                        src="/gemstone-assets/leo-family-logo.webp"
+                        src={brightLogoSrc || "/gemstone-assets/leo-family-logo.webp"}
                         alt="LEO Family Occult Gyan golden sun logo"
                         className="relative z-10 h-full w-full rounded-full object-contain"
                       />
@@ -247,7 +261,7 @@ export default function HomeHeroSlider({ navigate }: HomeHeroSliderProps) {
                       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(255,247,207,0.8),transparent_48%)]" />
                       <div className="relative flex items-center gap-3 rounded-full border border-white/60 bg-white/75 px-4 py-2 shadow-xl backdrop-blur">
                         <img
-                          src="/gemstone-assets/leo-family-logo.webp"
+                          src={brightLogoSrc || "/gemstone-assets/leo-family-logo.webp"}
                           alt=""
                           className="h-14 w-14 rounded-full object-cover sm:h-16 sm:w-16"
                         />
@@ -261,7 +275,7 @@ export default function HomeHeroSlider({ navigate }: HomeHeroSliderProps) {
 
                     <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
                       <img
-                        src="/gemstone-assets/leo-family-logo.webp"
+                        src={brightLogoSrc || "/gemstone-assets/leo-family-logo.webp"}
                         alt="LEO Family Occult Gyan channel profile"
                         className="h-20 w-20 rounded-full border border-[#e5d1aa] bg-white object-contain shadow-md sm:h-24 sm:w-24"
                       />
@@ -321,7 +335,7 @@ export default function HomeHeroSlider({ navigate }: HomeHeroSliderProps) {
 
                       <div className="col-span-2 order-1 flex min-h-0 flex-col items-center justify-center gap-1.5 rounded-xl border border-[#f1cf70] bg-[#fff8dd]/55 px-3 py-2 text-center shadow-inner md:col-span-1 md:order-2">
                         <div className="flex h-20 w-20 items-center justify-center rounded-full border-[3px] border-[#be8620] bg-gradient-to-br from-[#fff8d4] to-[#f4c34b] p-1 shadow-[0_0_24px_rgba(150,67,5,.28)] sm:h-28 sm:w-28 lg:h-36 lg:w-36">
-                          <img src="/gemstone-assets/leo-family-logo.webp" alt="LEO Family Occult Gyan golden sun logo" className="h-full w-full rounded-full object-contain" />
+                          <img src={brightLogoSrc || "/gemstone-assets/leo-family-logo.webp"} alt="LEO Family Occult Gyan golden sun logo" className="h-full w-full rounded-full object-contain" />
                         </div>
                         <h2 className="font-cinzel text-sm font-black tracking-wide text-[#68120b] sm:text-xl lg:text-2xl">LEO FAMILY</h2>
                         <p className="font-cinzel text-[10px] font-extrabold tracking-[0.12em] text-[#81190d] sm:text-xs lg:text-sm">OCCULT GYAN</p>
@@ -350,8 +364,8 @@ export default function HomeHeroSlider({ navigate }: HomeHeroSliderProps) {
                     </div>
 
                     <div className="rounded-xl border border-[#ffdf83] bg-gradient-to-r from-[#79120c] via-[#a31b10] to-[#79120c] px-3 py-2 text-center text-[#fff1b1] shadow-md sm:py-2.5">
-                      <p className="font-cinzel text-sm font-extrabold italic sm:text-lg lg:text-2xl">India’s First & Most Trustable Brand</p>
-                      <p className="mt-0.5 text-[8px] font-semibold tracking-wide sm:text-[10px] lg:text-xs">Numerology · Astrology · Vastu · Occult & Spiritual Sciences</p>
+                      <p className="font-cinzel text-sm font-extrabold italic sm:text-lg lg:text-2xl" style={{ color: "#fff6d5", textShadow: "0 1px 2px rgba(40, 8, 0, 0.65)" }}>India’s First & Most Trustable Brand</p>
+                      <p className="mt-0.5 text-[8px] font-semibold tracking-wide sm:text-[10px] lg:text-xs" style={{ color: "#ffedc4", textShadow: "0 1px 1px rgba(40, 8, 0, 0.45)" }}>Numerology · Astrology · Vastu · Occult & Spiritual Sciences</p>
                     </div>
 
                     <div className="grid grid-cols-3 divide-x divide-[#b87919] overflow-hidden rounded-lg border border-[#e5b449] bg-gradient-to-r from-[#fff8db] via-[#ffe29a] to-[#fff8db] text-center shadow-sm">

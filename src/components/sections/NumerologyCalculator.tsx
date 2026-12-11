@@ -868,7 +868,7 @@ export default function NumerologyCalculator() {
 
                       {/* Language picker */}
                       <div className="flex items-center justify-center gap-2">
-                        <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Select Report Language:</span>
+                        <span className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest">Select Report Language:</span>
                         {(['en', 'hi', 'gu'] as Language[]).map(l => (
                           <button
                             key={l}
@@ -888,7 +888,7 @@ export default function NumerologyCalculator() {
                       {dobMode === 'single' ? (
                         <form onSubmit={startSingleReportGeneration} className="max-w-xl mx-auto bg-white p-8 rounded-3xl border border-amber-100 shadow-lg space-y-6">
                           <div className="space-y-2">
-                            <label htmlFor="userName" className="block text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
+                            <label htmlFor="userName" className="block text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-600">
                               Your Full Name
                             </label>
                             <input
@@ -902,7 +902,7 @@ export default function NumerologyCalculator() {
                           </div>
 
                           <div className="space-y-2">
-                            <label htmlFor="dob" className="block text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
+                            <label htmlFor="dob" className="block text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-600">
                               Your Date of Birth
                             </label>
                             <input
@@ -933,7 +933,7 @@ export default function NumerologyCalculator() {
                             <div className="space-y-4">
                               <h4 className="text-xs font-bold uppercase tracking-wider text-amber-600 border-b border-amber-100 pb-2">First Person</h4>
                               <div className="space-y-1">
-                                <label className="text-[10px] uppercase text-zinc-400 font-bold block">Name</label>
+                                <label className="text-[10px] uppercase text-zinc-600 font-bold block">Name</label>
                                 <input
                                   type="text"
                                   placeholder="Name"
@@ -943,7 +943,7 @@ export default function NumerologyCalculator() {
                                 />
                               </div>
                               <div className="space-y-1">
-                                <label className="text-[10px] uppercase text-zinc-400 font-bold block">Date of Birth</label>
+                                <label className="text-[10px] uppercase text-zinc-600 font-bold block">Date of Birth</label>
                                 <input
                                   type="date"
                                   value={partner1Dob}
@@ -957,7 +957,7 @@ export default function NumerologyCalculator() {
                             <div className="space-y-4">
                               <h4 className="text-xs font-bold uppercase tracking-wider text-amber-600 border-b border-amber-100 pb-2">Second Person</h4>
                               <div className="space-y-1">
-                                <label className="text-[10px] uppercase text-zinc-400 font-bold block">Name</label>
+                                <label className="text-[10px] uppercase text-zinc-600 font-bold block">Name</label>
                                 <input
                                   type="text"
                                   placeholder="Name"
@@ -967,7 +967,7 @@ export default function NumerologyCalculator() {
                                 />
                               </div>
                               <div className="space-y-1">
-                                <label className="text-[10px] uppercase text-zinc-400 font-bold block">Date of Birth</label>
+                                <label className="text-[10px] uppercase text-zinc-600 font-bold block">Date of Birth</label>
                                 <input
                                   type="date"
                                   value={partner2Dob}
@@ -994,7 +994,7 @@ export default function NumerologyCalculator() {
                       {/* Saved Reports Section underneath form */}
                       {savedLocalReports.length > 0 && (
                         <div className="mt-12 p-6 bg-white rounded-3xl border border-amber-200/30 max-w-xl mx-auto shadow-sm">
-                          <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-4 flex items-center gap-1.5 justify-center">
+                          <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-600 mb-4 flex items-center gap-1.5 justify-center">
                             <Clock className="w-4 h-4 text-amber-500" />
                             Previously Saved Reports
                           </h4>
@@ -1007,7 +1007,7 @@ export default function NumerologyCalculator() {
                               >
                                 <div className="text-left">
                                   <p className="text-xs font-bold text-zinc-800 capitalize">{saved.name}</p>
-                                  <p className="text-[10px] text-zinc-400 font-mono">DOB: {saved.dob} | Saved: {saved.timestamp}</p>
+                                  <p className="text-[10px] text-zinc-600 font-mono">DOB: {saved.dob} | Saved: {saved.timestamp}</p>
                                 </div>
                                 <button 
                                   onClick={(e) => deleteSavedReport(saved.id, e)}

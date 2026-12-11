@@ -464,10 +464,10 @@ export default function PremiumReportView({
                           className={`aspect-square rounded-xl flex flex-col items-center justify-center relative cursor-pointer transition-all duration-300 print-cell ${
                             count > 0 
                               ? 'bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 text-white shadow-lg shadow-amber-500/20 scale-100 hover:scale-105 border-0' 
-                              : 'bg-white text-zinc-300 border border-zinc-100 shadow-sm'
+                              : 'bg-white text-zinc-500 border border-zinc-100 shadow-sm'
                           } ${isHovered ? 'ring-4 ring-amber-300 ring-offset-2' : ''}`}
                         >
-                          <span className={`absolute top-1 left-2 text-[8px] font-mono ${count > 0 ? 'text-amber-100' : 'text-zinc-300'}`}>
+                          <span className={`absolute top-1 left-2 text-[8px] font-mono ${count > 0 ? 'text-amber-100' : 'text-zinc-500'}`}>
                             {cell.num}
                           </span>
                           <span className={`text-xl font-cinzel font-bold ${count > 0 ? 'text-white' : 'text-zinc-100'}`}>
@@ -496,7 +496,7 @@ export default function PremiumReportView({
 
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                   <div className="p-4 bg-zinc-50 rounded-xl border border-zinc-100">
-                    <span className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider block mb-1">
+                    <span className="text-[10px] uppercase font-bold text-zinc-600 tracking-wider block mb-1">
                       {t.psychic}
                     </span>
                     <span className="text-3xl font-cinzel font-bold text-amber-600 gold-glow-text">
@@ -516,7 +516,7 @@ export default function PremiumReportView({
                   </div>
 
                   <div className="p-4 bg-zinc-50 rounded-xl border border-zinc-100">
-                    <span className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider block mb-1">
+                    <span className="text-[10px] uppercase font-bold text-zinc-600 tracking-wider block mb-1">
                       {t.lifePath}
                     </span>
                     <span className="text-3xl font-cinzel font-bold text-zinc-800">
@@ -526,7 +526,7 @@ export default function PremiumReportView({
                   </div>
 
                   <div className="p-4 bg-zinc-50 rounded-xl border border-zinc-100">
-                    <span className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider block mb-1">
+                    <span className="text-[10px] uppercase font-bold text-zinc-600 tracking-wider block mb-1">
                       {t.personalYear}
                     </span>
                     <span className="text-2xl font-bold text-zinc-800">
@@ -536,7 +536,7 @@ export default function PremiumReportView({
                   </div>
 
                   <div className="p-4 bg-zinc-50 rounded-xl border border-zinc-100">
-                    <span className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider block mb-1">
+                    <span className="text-[10px] uppercase font-bold text-zinc-600 tracking-wider block mb-1">
                       {t.personalMonth}
                     </span>
                     <span className="text-2xl font-bold text-zinc-800">
@@ -546,7 +546,7 @@ export default function PremiumReportView({
                   </div>
 
                   <div className="p-4 bg-zinc-50 rounded-xl border border-zinc-100">
-                    <span className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider block mb-1">
+                    <span className="text-[10px] uppercase font-bold text-zinc-600 tracking-wider block mb-1">
                       {t.birthElement}
                     </span>
                     <span className="text-sm font-bold text-zinc-800 block mt-2">
@@ -591,7 +591,7 @@ export default function PremiumReportView({
                 <div className="flex items-center gap-3 bg-white px-6 py-3 rounded-2xl border border-amber-200 shadow-inner">
                   <Award className="w-6 h-6 text-amber-500" />
                   <div className="text-left">
-                    <span className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider block">Life Harmony Score</span>
+                    <span className="text-[10px] text-zinc-600 uppercase font-bold tracking-wider block">Life Harmony Score</span>
                     <span className="text-2xl font-cinzel font-bold text-amber-600">{report.dominantEnergy.overallScore} / 100</span>
                   </div>
                 </div>
@@ -619,7 +619,7 @@ export default function PremiumReportView({
                               style={{ width: `${detail.percent}%` }}
                             />
                           </div>
-                          <p className="text-[10px] text-zinc-400 font-light italic">{detail.desc}</p>
+                          <p className="text-[10px] text-zinc-600 font-light italic">{detail.desc}</p>
                         </div>
                       );
                     })}
@@ -634,7 +634,7 @@ export default function PremiumReportView({
                       if (dimension === 'overallScore') return null;
                       return (
                         <div key={dimension} className="bg-white p-4 rounded-2xl border border-zinc-100 shadow-sm flex flex-col justify-between">
-                          <span className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider capitalize">
+                          <span className="text-[10px] uppercase font-bold text-zinc-600 tracking-wider capitalize">
                             {dimension}
                           </span>
                           <div className="flex gap-1.5 mt-2">
@@ -696,7 +696,7 @@ export default function PremiumReportView({
                   >
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
-                        <CircleDot className={`w-4 h-4 ${arrow.isActive ? 'text-amber-500' : 'text-zinc-400'}`} />
+                        <CircleDot className={`w-4 h-4 ${arrow.isActive ? 'text-amber-500' : 'text-zinc-600'}`} />
                         <h4 className="font-bold text-sm text-zinc-800">{arrow.name}</h4>
                       </div>
                       <span className={`text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ${
@@ -845,15 +845,15 @@ export default function PremiumReportView({
                   </div>
                   <div className="grid grid-cols-3 gap-2 pt-2 border-t border-zinc-200">
                     <div>
-                      <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">Success Behaviour</span>
+                      <span className="text-[9px] font-bold text-zinc-600 uppercase tracking-wider block mb-1">Success Behaviour</span>
                       <p className="text-[10px] font-light leading-snug">{report.character.successBehavior}</p>
                     </div>
                     <div>
-                      <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">Under Pressure</span>
+                      <span className="text-[9px] font-bold text-zinc-600 uppercase tracking-wider block mb-1">Under Pressure</span>
                       <p className="text-[10px] font-light leading-snug">{report.character.pressureBehavior}</p>
                     </div>
                     <div>
-                      <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">During Failure</span>
+                      <span className="text-[9px] font-bold text-zinc-600 uppercase tracking-wider block mb-1">During Failure</span>
                       <p className="text-[10px] font-light leading-snug">{report.character.failureBehavior}</p>
                     </div>
                   </div>
@@ -1009,7 +1009,7 @@ export default function PremiumReportView({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs text-zinc-600 leading-relaxed font-light">
                 <div className="space-y-3">
-                  <h4 className="text-[11px] uppercase font-bold text-zinc-400 tracking-wider">Physical Tendencies</h4>
+                  <h4 className="text-[11px] uppercase font-bold text-zinc-600 tracking-wider">Physical Tendencies</h4>
                   <ul className="space-y-2">
                     {report.health.tendencies.map((tend, i) => (
                       <li key={i} className="flex items-center gap-2">
@@ -1019,13 +1019,13 @@ export default function PremiumReportView({
                     ))}
                   </ul>
                   <div className="pt-3 border-t border-zinc-100">
-                    <span className="text-[10px] uppercase font-bold text-zinc-400 block mb-1">Digestion Health</span>
+                    <span className="text-[10px] uppercase font-bold text-zinc-600 block mb-1">Digestion Health</span>
                     <p>{report.health.digestion}</p>
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <h4 className="text-[11px] uppercase font-bold text-zinc-400 tracking-wider">{t.suggestions}</h4>
+                  <h4 className="text-[11px] uppercase font-bold text-zinc-600 tracking-wider">{t.suggestions}</h4>
                   <ul className="space-y-2">
                     {report.health.suggestions.map((sug, i) => (
                       <li key={i} className="flex items-center gap-2">
@@ -1035,7 +1035,7 @@ export default function PremiumReportView({
                     ))}
                   </ul>
                   <div className="pt-3 border-t border-zinc-100">
-                    <span className="text-[10px] uppercase font-bold text-zinc-400 block mb-1">Stress Levels</span>
+                    <span className="text-[10px] uppercase font-bold text-zinc-600 block mb-1">Stress Levels</span>
                     <p>{report.health.stressLevels}</p>
                   </div>
                 </div>
@@ -1275,7 +1275,7 @@ export default function PremiumReportView({
       </div>
 
       {/* ⚠️ FOOTER MEDICAL DISCLAIMER */}
-      <div className="pt-8 border-t border-zinc-200 text-[10px] text-zinc-400 leading-relaxed italic text-center print-card">
+      <div className="pt-8 border-t border-zinc-200 text-[10px] text-zinc-600 leading-relaxed italic text-center print-card">
         {t.disclaimer}
       </div>
     </div>
